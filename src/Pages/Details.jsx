@@ -1,17 +1,22 @@
 import React from 'react';
-import { useLoaderData, useParams } from 'react-router';
+import {  useLoaderData, useParams } from 'react-router';
+import { addData } from '../Utility';
 
 const Details = () => {
     const {id}=useParams()
     const productData=useLoaderData()
     const card=productData.find(item=>item.id===Number(id))
       const{name,image,category, price,description,material,stock}=card
+      const handleWishlist=(id)=>{
+        addData(id)
+      }
+      
 
     return (
         <div>
                <div className="card bg-base-100 w-220 shadow-sm mx-auto">
-  <figure>
-    <img className=''
+  <figure className='h-60 overflow-hidden'>
+    <img className='w-full object-cover'
       src={image}
       alt="Shoes" />
   </figure>
@@ -29,7 +34,7 @@ const Details = () => {
     </div>
 
     <div className="card-actions justify-end">
-      <button className="btn btn-primary">View Details</button>
+<button onClick={()=>handleWishlist(id)} className='btn'>Wish List</button>
     </div>
   </div>
 </div>

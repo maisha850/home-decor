@@ -19,7 +19,8 @@ const Navbar = () => {
   </div>
   <div className="navbar-center hidden lg:flex">
     <ul className="menu menu-horizontal px-1">
-    <NavLink to="/" >Home</NavLink>
+    <NavLink className="mr-4" to="/" >Home</NavLink>
+    <NavLink className="mr-4" to="/wishList" >Wish List</NavLink>
     </ul>
   </div>
   <div className="navbar-end">

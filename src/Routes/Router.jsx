@@ -5,6 +5,7 @@ import Root from '../Root';
 import Home from '../Pages/Home';
 import Details from '../Pages/Details';
 import AllCard from '../Pages/AllCard';
+import WishList from '../Pages/WishList';
 
 const router = createBrowserRouter([
    {
@@ -26,6 +27,11 @@ const router = createBrowserRouter([
             path:'/details/:id',
            loader:()=>fetch('/homeDec.json'),
            Component: Details
+         },
+          {
+            path:'/wishList',
+           loader:()=>fetch('/homeDec.json'),
+           Component: WishList
          }
       ]
 
